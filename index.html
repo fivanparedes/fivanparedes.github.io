@@ -1,261 +1,684 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
-        <meta name="author" content="" />
-        <title>Paredes Fernando Ivan - Programmer Analyst</title>
-        <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-        <!-- Font Awesome icons (free version)-->
-        <script src="https://use.fontawesome.com/releases/v5.15.3/js/all.js" crossorigin="anonymous"></script>
-        <!-- Simple line icons-->
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/css/simple-line-icons.min.css" rel="stylesheet" />
-        <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css" />
-        <!-- Bootstrap Icons -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css" rel="stylesheet" />
-    </head>
-    <body id="page-top">
-        <!-- Navigation-->
-        <a class="menu-toggle rounded" href="#"><i class="fas fa-bars"></i></a>
-        <nav id="sidebar-wrapper">
-            <ul class="sidebar-nav">
-                <li class="sidebar-brand"><a href="#page-top">Paredes Fernando</a></li>
-                <li class="sidebar-nav-item"><a href="#page-top">Home</a></li>
-                <li class="sidebar-nav-item"><a href="#about">About</a></li>
-                <li class="sidebar-nav-item"><a href="#services">Services</a></li>
-                <li class="sidebar-nav-item"><a href="#portfolio">Portfolio</a></li>
-                <li class="sidebar-nav-item"><a href="#contact">Contact</a></li>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ivan Paredes - Computing Systems Analyst specializing in Software Engineering, Data Engineering, and AI-capable applications">
+    <meta name="keywords" content="Software Engineer, Data Engineer, PHP Developer, AI Applications, Backend Developer">
+    <meta name="author" content="Ivan Paredes">
+    <title>Fernando Ivan Paredes - Computing Systems Analyst</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <button class="lang-switcher" id="langSwitcher" aria-label="Switch language">
+        <span class="lang-current">EN</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-bracket">&lt;</span>IP<span class="logo-bracket">/&gt;</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+                <li><a href="#highlights" class="nav-link" data-i18n="nav.highlights">Highlights</a></li>
+                <li><a href="#experience" class="nav-link" data-i18n="nav.experience">Experience</a></li>
+                <li><a href="#certifications" class="nav-link" data-i18n="nav.certifications">Certifications</a></li>
+                <li><a href="#contact" class="nav-link nav-cta" data-i18n="nav.contact">Let's Connect</a></li>
             </ul>
-        </nav>
-        <!-- Header-->
-        <header class="masthead d-flex align-items-center">
-            <div class="container px-4 px-lg-5 text-center">
-                <h1 class="mb-1">Paredes Fernando Ivan</h1>
-                <h3 class="mb-5"><em>I can make your next project become reality!</em></h3>
-                <a class="btn btn-primary btn-xl" href="#about">Who Am I</a>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="hero">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span data-i18n="hero.badge">Available for exciting opportunities</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line"><span data-i18n="hero.greeting">Hi, I'm</span> <span class="highlight">Fernando Ivan Paredes</span></span>
+                    <span class="title-line" data-i18n="hero.role">Computing Systems Analyst</span>
+                </h1>
+                <p class="hero-description" data-i18n="hero.description">
+                    Transforming complex problems into elegant, scalable solutions. With expertise spanning 
+                    <strong>data engineering</strong>, <strong>AI-powered applications</strong>, and 
+                    <strong>robust backend architectures</strong>, I build the digital infrastructure that 
+                    powers tomorrow's innovations.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">5+</span>
+                        <span class="stat-label" data-i18n="hero.stats.experience">Years Experience</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label" data-i18n="hero.stats.projects">Projects Delivered</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label" data-i18n="hero.stats.certifications">Certifications</span>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <a href="#experience" class="btn btn-primary" data-i18n="hero.cta.work">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary" data-i18n="hero.cta.contact">Get In Touch</a>
+                </div>
             </div>
-        </header>
-        <!-- About-->
-        <section class="content-section" id="about">
-            <div class="container px-4 px-lg-5 text-center">
-                <div class="row gx-4 gx-lg-5 justify-content-center">
-                    <div class="col-lg-10">
-                        <h2>System administrator and maintainer, full-stack dev</h2>
-                        <p class="lead mb-5">
-                            I'm a Programmer Analyst who has a big passion for technology. I work as SysAdmin for online services which make use of software like Apache, SQL databases, PHP/Java back-end, DevOps tools and Boostrap in the front-end.
+            <div class="hero-visual">
+                <div class="code-window">
+                    <div class="window-header">
+                        <span class="window-dot red"></span>
+                        <span class="window-dot yellow"></span>
+                        <span class="window-dot green"></span>
+                        <div class="code-tabs">
+                            <button class="code-tab active" data-lang="python">
+                                <span class="tab-icon python-icon"></span>
+                                developer.py
+                            </button>
+                            <button class="code-tab" data-lang="php">
+                                <span class="tab-icon php-icon"></span>
+                                Developer.php
+                            </button>
+                        </div>
+                    </div>
+                    <pre class="code-content" id="code-python"><code><span class="code-keyword">class</span> <span class="code-class">Developer</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(<span class="code-param">self</span>):
+        <span class="code-param">self</span>.name = <span class="code-string">"Ivan Paredes"</span>
+        <span class="code-param">self</span>.role = <span class="code-string">"Systems Analyst"</span>
+        <span class="code-param">self</span>.skills = [
+            <span class="code-string">"Data Engineering"</span>,
+            <span class="code-string">"AI/ML Applications"</span>,
+            <span class="code-string">"Backend Architecture"</span>,
+            <span class="code-string">"PHP Development"</span>
+        ]
+    
+    <span class="code-keyword">def</span> <span class="code-function">create_solution</span>(<span class="code-param">self</span>, problem):
+        <span class="code-keyword">return</span> <span class="code-param">self</span>.innovate(problem)</code></pre>
+                    <pre class="code-content hidden" id="code-php"><code><span class="code-keyword">&lt;?php</span>
+
+<span class="code-keyword">class</span> <span class="code-class">Developer</span>
+{
+    <span class="code-keyword">public</span> <span class="code-param">string</span> <span class="code-variable">$name</span> = <span class="code-string">"Ivan Paredes"</span>;
+    <span class="code-keyword">public</span> <span class="code-param">string</span> <span class="code-variable">$role</span> = <span class="code-string">"Systems Analyst"</span>;
+    <span class="code-keyword">public</span> <span class="code-param">array</span> <span class="code-variable">$skills</span> = [
+        <span class="code-string">"Data Engineering"</span>,
+        <span class="code-string">"AI/ML Applications"</span>,
+        <span class="code-string">"Backend Architecture"</span>,
+        <span class="code-string">"PHP Development"</span>
+    ];
+
+    <span class="code-keyword">public function</span> <span class="code-function">createSolution</span>(<span class="code-variable">$problem</span>)
+    {
+        <span class="code-keyword">return</span> <span class="code-variable">$this</span>-&gt;innovate(<span class="code-variable">$problem</span>);
+    }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span data-i18n="hero.scroll">Scroll to explore</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="about.tag">About Me</span>
+                <h2 class="section-title" data-i18n="about.title">Crafting Digital Excellence</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-lead" data-i18n="about.lead">
+                        I'm a passionate <strong>Computing Systems Analyst</strong> with a relentless drive to push 
+                        the boundaries of what's possible in software engineering.
+                    </p>
+                    <p data-i18n="about.p1">
+                        My journey in technology has taken me through the intricate landscapes of data pipelines, 
+                        the recent challenging terrains of AI integration, and the foundational depths of backend systems. 
+                        I believe that great software is not just about writing code—it's about understanding the 
+                        problem, architecting the solution, and delivering impact.
+                    </p>
+                    <p data-i18n="about.p2">
+                        Currently, I'm channeling my expertise at <strong>DonWeb</strong>, where I architect scalable 
+                        solutions, while also nurturing the next generation of data scientists at <strong>ESIM</strong>. 
+                        This dual role keeps me at the cutting edge of both practical implementation and theoretical innovation.
+                    </p>
+                </div>
+                <div class="about-skills">
+                    <h3 data-i18n="about.skills.title">Technical Arsenal</h3>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <h4 data-i18n="about.skills.languages">Languages</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">PHP</span>
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">SQL</span>
+                                <span class="skill-tag">TypeScript</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4 data-i18n="about.skills.dataAi">Data & AI</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Apache Spark</span>
+								<span class="skill-tag">Scikit-Learn</span>
+                                <span class="skill-tag">Databricks</span>
+                                <span class="skill-tag">Pandas</span>
+                                <span class="skill-tag">ETL Pipelines</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4 data-i18n="about.skills.backend">Backend & DevOps</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Laravel</span>
+								<span class="skill-tag">Symfony</span>
+                                <span class="skill-tag">Docker</span>
+                                <span class="skill-tag">AWS</span>
+                                <span class="skill-tag">Node.js</span>
+								<span class="skill-tag">Angular</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4 data-i18n="about.skills.architecture">Architecture</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Microservices</span>
+                                <span class="skill-tag">REST APIs</span>
+                                <span class="skill-tag">System Design</span>
+                                <span class="skill-tag">CI/CD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Highlights Section -->
+    <section id="highlights" class="highlights section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="highlights.tag">Career Highlights</span>
+                <h2 class="section-title" data-i18n="highlights.title">Milestones That Define Me</h2>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-card featured">
+                    <div class="highlight-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="highlights.bivo.title">Bivo Fintech Wallet</h3>
+                    <p data-i18n="highlights.bivo.description">Built the complete backend infrastructure for Bivo wallet at CrediSi!, enabling transfers, card transactions, and personal loans with secure BIND Bank VPN integration.</p>
+                    <span class="highlight-tag" data-i18n="highlights.bivo.tag">Fintech</span>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="highlights.ai.title">AI Document Processing</h3>
+                    <p data-i18n="highlights.ai.description">Pioneered NER-powered document processing system at VISES using TesseractOCR, Apache SOLR, and Celery for automated indexing of government scanned documents.</p>
+                    <span class="highlight-tag" data-i18n="highlights.ai.tag">Artificial Intelligence</span>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="highlights.security.title">Security & Infrastructure at DonWeb</h3>
+                    <p data-i18n="highlights.security.description">Implemented critical security measures including IP filtering, custom captcha tools, and AI-powered WordPress onboarding for Latin America's premier hosting provider.</p>
+                    <span class="highlight-tag" data-i18n="highlights.security.tag">Security</span>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="highlights.education.title">Education & Mentorship</h3>
+                    <p data-i18n="highlights.education.description">Shaping future data scientists at ESIM ISFDyT, developing comprehensive curricula and successfully turning students into Jr. Data Engineers with their first jobs.</p>
+                    <span class="highlight-tag" data-i18n="highlights.education.tag">Teaching</span>
+                </div>
+                <a href="https://github.com/fivanparedes/consulta2" target="_blank" rel="noopener noreferrer" class="highlight-card highlight-card-link">
+                    <div class="highlight-icon github">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="highlights.consulta2.title">Consulta2</h3>
+                    <p data-i18n="highlights.consulta2.description">Healthcare management software built in Laravel for professionals to manage patients and appointments. This project earned me the Computing Systems Bachelor at Universidad Nacional de Misiones.</p>
+                    <span class="highlight-tag" data-i18n="highlights.consulta2.tag">Featured Repository</span>
+                    <span class="highlight-link-indicator">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </span>
+                </a>
+                <a href="https://github.com/fivanparedes/mkmchat-mcp" target="_blank" rel="noopener noreferrer" class="highlight-card highlight-card-link">
+                    <div class="highlight-icon github">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="highlights.mkmchat.title">MKMChat MCP</h3>
+                    <p data-i18n="highlights.mkmchat.description">MCP agent with language tools for Mortal Kombat Mobile game information using advanced RAG techniques and local models with Ollama. Built in Python with Claude Opus 4.5.</p>
+                    <span class="highlight-tag" data-i18n="highlights.mkmchat.tag">Featured Repository</span>
+                    <span class="highlight-link-indicator">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Experience Section -->
+    <section id="experience" class="experience section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="experience.tag">Work Experience</span>
+                <h2 class="section-title" data-i18n="experience.title">Professional Journey</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker current">
+                        <span class="pulse"></span>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-info">
+                                <h3 data-i18n="experience.donweb.role">Software Engineer</h3>
+                                <a href="https://donweb.com" target="_blank" rel="noopener noreferrer" class="company">DonWeb</a>
+                            </div>
+                            <span class="timeline-date" data-i18n="experience.donweb.date">2024 - Present</span>
+                        </div>
+                        <p class="timeline-description" data-i18n="experience.donweb.description">
+                            Leading the development of scalable backend systems and data infrastructure for one of Latin America's 
+                            premier web hosting providers. Responsible for designing the most recent critical security measures for the safety of our users, and implementing the novel AI-powered solutions such as Wordpress Onboarding.
                         </p>
-                        <a class="btn bg-light btn-xl" href="#services">Check my services</a>
+                        <ul class="timeline-achievements">
+                            <li data-i18n="experience.donweb.achievement1">Improved security of user panel by adding IP filtering and blocking, and highly-customizable captcha tools.</li>
+                            <li data-i18n="experience.donweb.achievement2">Implemented One-click Wordpress installation with AI-powered templates for new hostings.</li>
+                            <li data-i18n="experience.donweb.achievement3">Added a couple of useful CLI tools for hosting maintainers.</li>
+                            <li data-i18n="experience.donweb.achievement4">Implemented a massive migration system for hostings.</li>
+                        </ul>
+                        <div class="timeline-tech">
+                            <span>PHP</span>
+                            <span>Bash</span>
+                            <span>Angular</span>
+                            <span>Symfony</span>
+                            <span>MySQL</span>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
-        <!-- Services-->
-        <section class="content-section bg-primary text-white text-center" id="services">
-            <div class="container px-4 px-lg-5">
-                <div class="content-section-heading">
-                    <h3 class="text-secondary mb-0">Services</h3>
-                    <h2 class="mb-5">What I offer</h2>
-                </div>
-                <div class="row gx-4 gx-lg-5">
-                    <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
-                        <span class="service-icon rounded-circle mx-auto mb-3"><i class="icon-screen-smartphone"></i></span>
-                        <h4><strong>Responsive web apps</strong></h4>
-                        <p class="text-faded mb-0">Applications that make use of the latest technologies.</p>
+                <div class="timeline-item">
+                    <div class="timeline-marker current">
+                        <span class="pulse"></span>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
-                        <span class="service-icon rounded-circle mx-auto mb-3"><i class="bi bi-server"></i></span>
-                        <h4><strong>SQL DBA</strong></h4>
-                        <p class="text-faded mb-0">Microsoft SQL Server, MySQL, Postgres, Oracle, it doesn't matter which one, let them come!</p>
-                    </div>
-                    <div class="col-lg-3 col-md-6 mb-5 mb-md-0">
-                        <span class="service-icon rounded-circle mx-auto mb-3"><i class="bi bi-hdd-rack-fill"></i></span>
-                        <h4><strong>SysAdmin</strong></h4>
-                        <p class="text-faded mb-0">
-                            Manage Linux servers, handling with its config and essential security measures.
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-info">
+                                <h3 data-i18n="experience.esim.role">Data Science Instructor</h3>
+                                <a href="https://web.esim.edu.ar" target="_blank" rel="noopener noreferrer" class="company">ESIM ISFDyT</a>
+                            </div>
+                            <span class="timeline-date" data-i18n="experience.esim.date">2024 - Present</span>
+                        </div>
+                        <p class="timeline-description" data-i18n="experience.esim.description">
+                            Teaching the next generation of data professionals, combining theoretical statistics foundations with 
+                            practical, industry-relevant projects. Developing comprehensive course materials that bridge 
+                            the gap between academia and real-world applications.
                         </p>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <span class="service-icon rounded-circle mx-auto mb-3"><i class="bi bi-kanban-fill"></i></span>
-                        <h4><strong>Agile Development</strong></h4>
-                        <p class="text-faded mb-0">I have a handful experience with Kanban, Scrum and Lean development.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Callout
-        <section class="callout">
-            <div class="container px-4 px-lg-5 text-center">
-                <h2 class="mx-auto mb-5">
-                    Welcome to
-                    <em>your</em>
-                    next website!
-                </h2>
-                <a class="btn btn-primary btn-xl" href="https://startbootstrap.com/theme/stylish-portfolio/">Download Now!</a>
-            </div>
-        </section>-->
-        <!-- Portfolio-->
-        <section class="content-section" id="portfolio">
-            <div class="container px-4 px-lg-5">
-                <div class="content-section-heading text-center">
-                    <h3 class="text-secondary mb-0">Portfolio</h3>
-                    <h2 class="mb-5">Recent Projects</h2>
-                </div>
-                <div class="row gx-0">
-                    <div class="col-lg-6">
-                        <a class="portfolio-item" href="https://www.smbxequipoestelar.com/foro/">
-                            <div class="caption">
-                                <div class="caption-content">
-                                    <div class="h2"><span style="color: gold;">Sysadmin</span> - SMBX Equipo Estelar Forums (NOW)</div>
-                                    <p class="mb-0">Deployment, installation and re-design of a Forum running on phpBB 3.3. Managing a Linux server, using pure HTML, CSS and PHP to achieve the visual result.</p>
-                                </div>
-                            </div>
-                            <img class="img-fluid" src="assets/img/portfolio-1.jpg" alt="..." />
-                        </a>
-                    </div>
-                    <div class="col-lg-6">
-                        <a class="portfolio-item" href="https://github.com/fivanparedes/la-verde-mgmnt">
-                            <div class="caption">
-                                <div class="caption-content">
-                                    <div class="h2"><span style="color: gold;">full-stack dev</span> - La Verde S.A. Management</div>
-                                    <p class="mb-0">Information system written in Java, using JPA (Eclipselink) and JavaFX to manage Yerba Mate.</p>
-                                </div>
-                            </div>
-                            <img class="img-fluid" src="assets/img/portfolio-2.jpg" alt="..." />
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="container px-4 px-lg-5">
-                <div class="content-section-heading text-center">
-                    <h3 class="text-secondary mb-0">Education</h3>
-                    <h2 class="mb-5">Certs and Degrees</h2>
-                </div>
-                <div class="row gx-0">
-                    <div class="col-lg-6">
-                        <a class="portfolio-item" href="./assets/phpcert.pdf">
-                            <div class="caption">
-                                <div class="caption-content">
-                                    <div class="h2">PHP Web Development (2021)</div>
-                                    <p class="mb-0">Certified PHP Web Developer for completing the PHP course at PoloTic Misiones.</p>
-                                </div>
-                            </div>
-                            <img class="img-fluid" src="assets/img/portfolio-3.jpg" alt="..." />
-                        </a>
-                    </div>
-                    <div class="col-lg-6">
-                        <a class="portfolio-item" href="./assets/academic_history.pdf">
-                            <div class="caption">
-                                <div class="caption-content">
-                                    <div class="h2">Programmer Analyst</div>
-                                    <p class="mb-0">Diplomma gained by completing 2nd year of the System Analyst Career at National University of Misiones.</p>
-                                </div>
-                            </div>
-                            <img class="img-fluid" src="assets/img/portfolio-4.jpg" alt="..." />
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Call to Action-->
-        <section class="content-section bg-primary text-white">
-            <div class="container px-4 px-lg-5 text-center">
-                <h2 class="mb-4" id="contact">Contact me</h2>
-               <!--Section: Contact v.2-->
-
-
-    <p class="text-center w-responsive mx-auto mb-5">Do you have any questions? Please do not hesitate to contact me directly. I will reply as soon as possible!</p>
-
-    <div class="row">
-        <!--Grid column-->
-        <div class="col-md-9 mb-md-0 mb-5 w-100">
-            <form id="contact-form" name="contact-form" action="https://formspree.io/f/xjvjwben" method="POST">
-
-                <!--Grid row-->
-                <div class="row">
-
-                    <!--Grid column-->
-                    <div class="col-md-6">
-                        <div class="md-form mb-0">
-                            <label for="name" class="">Your name</label>
-                            <input type="text" id="name" name="_name" class="form-control">
-                        </div>
-                    </div>
-                    <!--Grid column-->
-
-                    <!--Grid column-->
-                    <div class="col-md-6">
-                        <div class="md-form mb-0">
-                            <label for="email" class="">Your email</label>
-                            <input type="email" id="email" name="_replyto" class="form-control">
-                        </div>
-                    </div>
-                    <!--Grid column-->
-
-                </div>
-                <!--Grid row-->
-
-                <!--Grid row-->
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="md-form mb-0">
-                            <label for="subject" class="">Subject</label>
-                            <input type="text" id="subject" name="_subject" class="form-control">
+                        <ul class="timeline-achievements">
+                            <li data-i18n="experience.esim.achievement1">Designed curriculum covering Python, data analysis, and machine learning</li>
+                            <li data-i18n="experience.esim.achievement2">Supervised 30+ student projects with real-world datasets from Kaggle and datos.ar.</li>
+                            <li data-i18n="experience.esim.achievement3">Led an investigation about the Story of F1 Argentinian Drivers with my first-year students.</li>
+                            <li data-i18n="experience.esim.achievement4">Successfully built and deployed an Azure Databricks ETL pipeline with my second-year students.</li>
+                        </ul>
+                        <div class="timeline-tech">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>Scikit-learn</span>
+                            <span>Azure Databricks</span>
+                            <span>Jupyter</span>
+							<span>SQLite</span>
                         </div>
                     </div>
                 </div>
-                <!--Grid row-->
-
-                <!--Grid row-->
-                <div class="row">
-
-                    <!--Grid column-->
-                    <div class="col-md-12">
-
-                        <div class="md-form">
-                            <label for="message">Your message</label>
-                            <textarea type="text" id="message" name="message" rows="2" class="form-control md-textarea"></textarea>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-info">
+                                <h3 data-i18n="experience.vises.role">Programmer Analyst</h3>
+                                <a href="https://vises.com.ar" target="_blank" rel="noopener noreferrer" class="company">VISES</a>
+                            </div>
+                            <span class="timeline-date" data-i18n="experience.vises.date">2022 - 2024</span>
                         </div>
-
+                        <p class="timeline-description" data-i18n="experience.vises.description">
+                            Maintained and improved the user experience and security at the Legal Personality Portal, 
+                            a critical government system used by nearly all the people of the province. Led optimization 
+                            efforts and pioneered AI-powered document processing solutions.
+                        </p>
+                        <ul class="timeline-achievements">
+                            <li data-i18n="experience.vises.achievement1">Enhanced UX and security for the provincial <a href="https://portal.personasjuridicas.misiones.gob.ar/" target="_blank" rel="noopener noreferrer" class="desc-link">Legal Personality Portal</a> serving thousands of daily users.</li>
+                            <li data-i18n="experience.vises.achievement2">Developed first AI-powered application using Docker, Flask, TesseractOCR, SOLR, and Celery for NER and indexing on scanned documents</li>
+                            <li data-i18n="experience.vises.achievement3">Built a document hashing tool using Electron and TypeScript for the Legal Personality Direction</li>
+                            <li data-i18n="experience.vises.achievement4">Performed critical optimization work improving portal in Laravel performance and reliability</li>
+                        </ul>
+                        <div class="timeline-tech">
+							<span>PHP</span>
+							<span>Laravel</span>
+                            <span>Docker</span>
+							<span>Python</span>
+                            <span>Flask</span>
+                            <span>Electron</span>
+                            <span>TypeScript</span>
+                        </div>
                     </div>
                 </div>
-                <!--Grid row-->
-
-            </form>
-
-            <div class="text-center text-md-left">
-                <a class="btn btn-primary btn-dark" onclick="document.getElementById('contact-form').submit();">Send</a>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-info">
+                                <h3 data-i18n="experience.credisi.role">Backend Developer</h3>
+                                <a href="http://www.credisionline.com.ar/" target="_blank" rel="noopener noreferrer" class="company">CrediSi!</a>
+                            </div>
+                            <span class="timeline-date" data-i18n="experience.credisi.date">2021 - 2023</span>
+                        </div>
+                        <p class="timeline-description" data-i18n="experience.credisi.description">
+                            Built from scratch the backend of the Bivo wallet, a comprehensive fintech solution supporting 
+                            transfers, credit and debit card transactions, prepaid cards, and personal loans. Architected 
+                            secure banking integrations and scalable infrastructure.
+                        </p>
+                        <ul class="timeline-achievements">
+                            <li data-i18n="experience.credisi.achievement1">Implemented full RESTful API in Laravel powering all wallet operations</li>
+                            <li data-i18n="experience.credisi.achievement2">Deployed first alpha release on AWS EC2 instances with high availability</li>
+                            <li data-i18n="experience.credisi.achievement3">Integrated BIND Bank VPN connection for secure transfer processing</li>
+                            <li data-i18n="experience.credisi.achievement4">Designed separate nodes architecture for user transfers and data validation with legal entities</li>
+                        </ul>
+                        <div class="timeline-tech">
+                            <span>Laravel</span>
+                            <span>AWS EC2</span>
+                            <span>MySQL</span>
+                            <span>REST APIs</span>
+                            <span>VPN Integration</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-info">
+                                <h3 data-i18n="experience.freelance.role">Backend Developer</h3>
+                                <span class="company" data-i18n="experience.freelance.company">Freelance & Consulting</span>
+                            </div>
+                            <span class="timeline-date" data-i18n="experience.freelance.date">2020 - present</span>
+                        </div>
+                        <p class="timeline-description" data-i18n="experience.freelance.description">
+                            Provided specialized backend development services to startups and 
+                            established businesses. Focused on building scalable APIs, optimizing database performance, 
+                            and implementing highly-demanded features.
+                        </p>
+                        <ul class="timeline-achievements">
+                            <li data-i18n="experience.freelance.achievement1">Deployed, customized and managed a <a href="https://www.smbxequipoestelar.com/foro/" target="_blank" rel="noopener noreferrer" class="company">forum</a> with hundreds of concurrent users.</li>
+                            <li data-i18n="experience.freelance.achievement2">Built a mobile application with Angular and Ionic Framework for food delivery.</li>
+                            <li data-i18n="experience.freelance.achievement3">Freelance work for <a href="https://bitecnologias.com/" target="_blank" rel="noopener noreferrer" class="company">BiTecnologias</a> to maintain and optimize a <a href="https://demo.sistemaerp.com.ar" target="_blank" rel="noopener noreferrer" class="company">ERP</a> used by important stores in Posadas.</li>
+                            <li data-i18n="experience.freelance.achievement4">Freelance work to develop and deploy a landing page with integrated loan API for <a href="https://prestamolider.com" target="_blank" rel="noopener noreferrer" class="company">PrestamoLider</a>. (2024)</li>
+                        </ul>
+                        <div class="timeline-tech">
+							<span>PHP</span>
+                            <span>Laravel</span>
+                            <span>Angular</span>
+                            <span>MySQL</span>
+                            <span>Vue.Js</span>
+                            <span>REST APIs</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="status"></div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="certifications.tag">Certifications</span>
+                <h2 class="section-title" data-i18n="certifications.title">Validated Expertise</h2>
+            </div>
+            <div class="certifications-grid">
+                <div class="cert-card" data-cert="assets/dataengineercert.png">
+                    <div class="cert-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <div class="cert-info">
+                        <h3 data-i18n="certifications.dataEngineer.title">Certified Data Engineer</h3>
+                        <p class="cert-issuer">EducacionIT</p>
+                        <p class="cert-description" data-i18n="certifications.dataEngineer.description">
+                            Comprehensive certification validating expertise in designing, building, and maintaining 
+                            data infrastructure and pipelines at enterprise scale.
+                        </p>
+                        <div class="cert-skills">
+                            <span>ETL/ELT</span>
+                            <span>Data Warehousing</span>
+                            <span>Big Data</span>
+                            <span>Cloud Platforms</span>
+                        </div>
+                    </div>
+                    <div class="cert-verified">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span data-i18n="certifications.verified">Verified</span>
+                    </div>
+                    <button class="cert-preview-btn" aria-label="View Certificate">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <span data-i18n="certifications.viewCertificate">View Certificate</span>
+                    </button>
+                </div>
+                <div class="cert-card" data-cert="assets/phpcert.png">
+                    <div class="cert-badge php">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <div class="cert-info">
+                        <h3 data-i18n="certifications.php.title">Certified PHP Developer</h3>
+                        <p class="cert-issuer">PoloTIC Misiones</p>
+                        <p class="cert-description" data-i18n="certifications.php.description">
+                            Industry-recognized certification demonstrating advanced proficiency in PHP development, 
+                            including modern frameworks, security practices, and performance optimization.
+                        </p>
+                        <div class="cert-skills">
+                            <span>PHP 8+</span>
+                            <span>Laravel</span>
+                            <span>Security</span>
+                            <span>OOP</span>
+                        </div>
+                    </div>
+                    <div class="cert-verified">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span data-i18n="certifications.verified">Verified</span>
+                    </div>
+                    <button class="cert-preview-btn" aria-label="View Certificate">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <span data-i18n="certifications.viewCertificate">View Certificate</span>
+                    </button>
+                </div>
+                <div class="cert-card" data-cert="assets/datascienceessentialscert.png">
+                    <div class="cert-badge data-science">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <div class="cert-info">
+                        <h3 data-i18n="certifications.dataScience.title">Data Science Essentials with Python</h3>
+                        <p class="cert-issuer">Cisco Networking Academy</p>
+                        <p class="cert-description" data-i18n="certifications.dataScience.description">
+                            Certification covering fundamental data science concepts using Python, including data 
+                            manipulation, visualization, and introductory machine learning techniques.
+                        </p>
+                        <div class="cert-skills">
+                            <span>Python</span>
+                            <span>Data Analysis</span>
+                            <span>Visualization</span>
+                            <span>Statistics</span>
+                        </div>
+                    </div>
+                    <div class="cert-verified">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span data-i18n="certifications.verified">Verified</span>
+                    </div>
+                    <button class="cert-preview-btn" aria-label="View Certificate">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <span data-i18n="certifications.viewCertificate">View Certificate</span>
+                    </button>
+                </div>
+                <div class="cert-card" data-cert="assets/microsoftcert.png">
+                    <div class="cert-badge microsoft">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </div>
+                    <div class="cert-info">
+                        <h3 data-i18n="certifications.microsoft.title">Foundational C# with Microsoft</h3>
+                        <p class="cert-issuer">Microsoft</p>
+                        <p class="cert-description" data-i18n="certifications.microsoft.description">
+                            Official Microsoft certification validating foundational knowledge in C# programming, 
+                            covering core language features, object-oriented principles, and .NET fundamentals.
+                        </p>
+                        <div class="cert-skills">
+                            <span>C#</span>
+                            <span>.NET</span>
+                            <span>OOP</span>
+                            <span>LINQ</span>
+                        </div>
+                    </div>
+                    <div class="cert-verified">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span data-i18n="certifications.verified">Verified</span>
+                    </div>
+                    <button class="cert-preview-btn" aria-label="View Certificate">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <span data-i18n="certifications.viewCertificate">View Certificate</span>
+                    </button>
+                </div>
+            </div>
         </div>
 
+        <!-- Certificate Preview Modal -->
+        <div class="cert-modal" id="certModal">
+            <div class="cert-modal-overlay"></div>
+            <div class="cert-modal-content">
+                <button class="cert-modal-close" aria-label="Close modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <img src="" alt="Certificate Preview" class="cert-modal-image" id="certModalImage">
+            </div>
+        </div>
+    </section>
 
-    </div>
+    <!-- Footer / CTA Section -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-cta">
+                <h2 data-i18n="footer.title">Let's Build Something Amazing Together</h2>
+                <p data-i18n="footer.description">
+                    Whether you have a project in mind, need technical consultation, or just want to connect—
+                    I'm always open to discussing new opportunities and ideas.
+                </p>
+                <div class="cta-buttons">
+                    <a href="https://github.com/fivanparedes" target="_blank" rel="noopener noreferrer" class="btn btn-cta github">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        <span data-i18n="footer.github">View My GitHub</span>
+                    </a>
+                    <a href="https://linkedin.com/in/fivanparedes" target="_blank" rel="noopener noreferrer" class="btn btn-cta linkedin">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                        <span data-i18n="footer.linkedin">Connect on LinkedIn</span>
+                    </a>
+                </div>
             </div>
-        </section>
-        <!-- Footer-->
-        <footer class="footer text-center">
-            <div class="container px-4 px-lg-5">
-                <ul class="list-inline mb-5">
-                    <li class="list-inline-item">
-                        <a class="social-link rounded-circle text-white mr-3" href="https://www.linkedin.com/in/fivanparedes/"><i class="bi bi-linkedin"></i></a>
-                    </li>
-                    <li class="list-inline-item">
-                        <a class="social-link rounded-circle text-white" href="https://github.com/fivanparedes"><i class="icon-social-github"></i></a>
-                    </li>
-                </ul>
-                <p class="text-muted small mb-0">Copyright &copy; Paredes Fernando Ivan 2021</p>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2026 Ivan Paredes. Crafted with passion and code.</p>
             </div>
-        </footer>
-        <!-- Scroll to Top Button-->
-        <a class="scroll-to-top rounded" href="#page-top"><i class="fas fa-angle-up"></i></a>
-        <!-- Bootstrap core JS-->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
-    </body>
+        </div>
+    </footer>
+
+    <script src="js/translations.js"></script>
+    <script src="js/scripts.js"></script>
+</body>
 </html>
