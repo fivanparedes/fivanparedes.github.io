@@ -1,413 +1,213 @@
 /**
- * Ivan Paredes - Portfolio Scripts
- * Modern interactions and animations
+ * Fernando Ivan Paredes - Portfolio scripts
+ * i18n, theme, navigation, certificate dialog, card tilt, scroll choreography.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-    initNavigation();
-    initScrollAnimations();
-    initSmoothScroll();
-    initTypingEffect();
-    initCertificateModal();
-    initLanguageSwitcher();
-    initCodeTabs();
-});
+document.getElementById('certCount').textContent = document.querySelectorAll('.cert-card').length;
+initTheme();
+initLanguage();
+initNavigation();
+initCertificateModal();
+initTilt();
+initSectionMorph();
+initMotion();
 
-/**
- * Code Window Tab Switcher
- */
-function initCodeTabs() {
-    const codeTabs = document.querySelectorAll('.code-tab');
-    const codeBlocks = {
-        python: document.getElementById('code-python'),
-        php: document.getElementById('code-php')
-    };
-    
-    if (!codeTabs.length) return;
-    
-    codeTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            const lang = tab.dataset.lang;
-            
-            // Update active tab
-            codeTabs.forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            
-            // Show/hide code blocks
-            Object.keys(codeBlocks).forEach(key => {
-                if (codeBlocks[key]) {
-                    codeBlocks[key].classList.toggle('hidden', key !== lang);
-                }
-            });
-        });
+/** Selva (dark) / Clara (light) theme; initial value is set inline in <head>. */
+function initTheme() {
+    document.getElementById('themeToggle').addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'clara' ? 'selva' : 'clara';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('portfolio-theme', next);
+        Particles.refreshColors();
     });
 }
 
 /**
- * Language Switcher functionality
+ * Language priority: ?lang= in the URL (shareable, crawlable) > saved choice > browser language.
+ * ponytail: Spanish lives at /?lang=es and is rendered by JS, which Google handles; a static /es/ page
+ * would serve crawlers that don't run JS (most AI/social bots) if that ever matters.
  */
-function initLanguageSwitcher() {
-    const langSwitcher = document.getElementById('langSwitcher');
-    const langCurrent = langSwitcher?.querySelector('.lang-current');
-    
-    if (!langSwitcher || !langCurrent) return;
-    
-    // Get saved language or default to English
-    let currentLang = localStorage.getItem('portfolio-lang') || 'en';
-    
-    // Apply initial language
-    applyLanguage(currentLang);
-    updateLangButton(currentLang);
-    
-    // Toggle language on click
-    langSwitcher.addEventListener('click', () => {
-        currentLang = currentLang === 'en' ? 'es' : 'en';
-        localStorage.setItem('portfolio-lang', currentLang);
-        applyLanguage(currentLang);
-        updateLangButton(currentLang);
+function initLanguage() {
+    const btn = document.getElementById('langSwitcher');
+    const param = new URLSearchParams(location.search).get('lang');
+    let lang = translations[param] ? param
+        : localStorage.getItem('portfolio-lang') || (navigator.language.startsWith('es') ? 'es' : 'en');
+    apply(lang);
+    btn.addEventListener('click', () => {
+        lang = lang === 'en' ? 'es' : 'en';
+        localStorage.setItem('portfolio-lang', lang);
+        history.replaceState(null, '', lang === 'es' ? '?lang=es' + location.hash : location.pathname + location.hash);
+        apply(lang);
+        window.ScrollTrigger?.refresh();
     });
-    
-    function updateLangButton(lang) {
-        langCurrent.textContent = lang.toUpperCase();
-    }
-    
-    function applyLanguage(lang) {
-        const langData = translations[lang];
-        if (!langData) return;
-        
-        // Update all elements with data-i18n attribute
-        document.querySelectorAll('[data-i18n]').forEach(element => {
-            const key = element.getAttribute('data-i18n');
-            const value = getNestedValue(langData, key);
-            
-            if (value) {
-                // Check if element has child elements that should be preserved (like links)
-                if (element.querySelector('a, strong')) {
-                    // For elements with HTML content, use innerHTML
-                    element.innerHTML = value;
-                } else {
-                    element.textContent = value;
-                }
-            }
+
+    function apply(lang) {
+        const dict = translations[lang];
+        const get = key => key.split('.').reduce((o, k) => o?.[k], dict);
+        // Translations are our own trusted strings (may contain links / <strong>)
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const v = get(el.dataset.i18n);
+            if (typeof v === 'string') el.innerHTML = v;
         });
-        
-        // Update HTML lang attribute
+        document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+            const v = get(el.dataset.i18nAria);
+            if (v) el.setAttribute('aria-label', v);
+        });
+        const fmt = new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+        document.querySelectorAll('time[datetime]').forEach(t => {
+            t.textContent = fmt.format(new Date(t.dateTime + '-15T00:00:00Z'));
+        });
         document.documentElement.lang = lang;
-    }
-    
-    function getNestedValue(obj, path) {
-        return path.split('.').reduce((current, key) => {
-            return current && current[key] !== undefined ? current[key] : null;
-        }, obj);
+        btn.textContent = lang.toUpperCase();
+        // Keep head metadata in step with the visible language
+        document.title = dict.meta.title;
+        document.querySelector('meta[name="description"]').content = dict.meta.description;
+        document.querySelector('meta[property="og:locale"]').content = lang === 'es' ? 'es_AR' : 'en_US';
+        document.querySelector('link[rel="canonical"]').href = document.querySelector(`link[hreflang="${lang}"]`).href;
     }
 }
 
-/**
- * Navigation functionality
- */
 function initNavigation() {
     const navbar = document.querySelector('.navbar');
-    const navToggle = document.querySelector('.nav-toggle');
-    const navMenu = document.querySelector('.nav-menu');
-    const navLinks = document.querySelectorAll('.nav-link');
+    const toggle = document.querySelector('.nav-toggle');
+    const menu = document.querySelector('.nav-menu');
 
-    // Mobile menu toggle
-    navToggle?.addEventListener('click', () => {
-        navToggle.classList.toggle('active');
-        navMenu.classList.toggle('active');
-        document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+    const setOpen = open => {
+        toggle.classList.toggle('active', open);
+        menu.classList.toggle('active', open);
+        toggle.setAttribute('aria-expanded', open);
+    };
+    toggle.addEventListener('click', () => setOpen(!menu.classList.contains('active')));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+
+    // Smooth in-page links in JS: CSS `scroll-behavior: smooth` breaks ScrollTrigger.refresh(),
+    // which jumps the scroll position to measure (hero vanished / rail stuck after a language switch).
+    document.addEventListener('click', e => {
+        const a = e.target.closest('a[href^="#"]');
+        const target = a && document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        history.replaceState(null, '', a.hash);
     });
 
-    // Close menu when clicking a link
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            navToggle?.classList.remove('active');
-            navMenu?.classList.remove('active');
-            document.body.style.overflow = '';
-        });
-    });
-
-    // Navbar scroll effect
-    let lastScroll = 0;
-    window.addEventListener('scroll', () => {
-        const currentScroll = window.pageYOffset;
-        
-        if (currentScroll > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-
-        lastScroll = currentScroll;
-    });
-
-    // Active link highlighting
-    const sections = document.querySelectorAll('section[id]');
-    
-    window.addEventListener('scroll', () => {
-        const scrollY = window.pageYOffset;
-        
-        sections.forEach(section => {
-            const sectionHeight = section.offsetHeight;
-            const sectionTop = section.offsetTop - 100;
-            const sectionId = section.getAttribute('id');
-            const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
-            
-            if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                navLinks.forEach(link => link.classList.remove('active'));
-                navLink?.classList.add('active');
-            }
-        });
-    });
+    const onScroll = () => navbar.classList.toggle('scrolled', scrollY > 40);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 }
 
-/**
- * Scroll-triggered animations
- */
-function initScrollAnimations() {
-    const animatedElements = document.querySelectorAll(
-        '.highlight-card, .timeline-item, .cert-card, .about-content > div, .section-header'
-    );
-
-    // Add animation class to elements
-    animatedElements.forEach(el => {
-        el.classList.add('animate-on-scroll');
-    });
-
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    // Stagger animations
-                    setTimeout(() => {
-                        entry.target.classList.add('visible');
-                    }, index * 100);
-                }
-            });
-        },
-        {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        }
-    );
-
-    animatedElements.forEach(el => observer.observe(el));
-}
-
-/**
- * Smooth scroll for anchor links
- */
-function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            
-            if (targetId === '#') return;
-            
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                const navHeight = document.querySelector('.navbar').offsetHeight;
-                const targetPosition = targetElement.offsetTop - navHeight;
-                
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-}
-
-/**
- * Typing effect for code window
- */
-function initTypingEffect() {
-    const codeContent = document.querySelector('.code-content code');
-    if (!codeContent) return;
-
-    const originalHTML = codeContent.innerHTML;
-    const text = codeContent.textContent;
-    
-    // Only run animation on first view
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    typeCode(codeContent, originalHTML);
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.5 }
-    );
-
-    observer.observe(codeContent);
-}
-
-function typeCode(element, html) {
-    element.innerHTML = '';
-    element.style.opacity = '1';
-    
-    let i = 0;
-    const tempDiv = document.createElement('div');
-    tempDiv.innerHTML = html;
-    const text = tempDiv.textContent;
-    
-    // For simplicity, just fade in the code
-    element.style.transition = 'opacity 1s ease';
-    element.style.opacity = '0';
-    
-    setTimeout(() => {
-        element.innerHTML = html;
-        element.style.opacity = '1';
-    }, 300);
-}
-
-/**
- * Add parallax effect to hero section
- */
-window.addEventListener('scroll', () => {
-    const hero = document.querySelector('.hero-bg');
-    if (hero) {
-        const scrolled = window.pageYOffset;
-        hero.style.transform = `translateY(${scrolled * 0.3}px)`;
-    }
-});
-
-/**
- * Stats counter animation
- */
-function initStatsCounter() {
-    const stats = document.querySelectorAll('.stat-number');
-    
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateValue(entry.target);
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.5 }
-    );
-
-    stats.forEach(stat => observer.observe(stat));
-}
-
-function animateValue(element) {
-    const text = element.textContent;
-    const hasPlus = text.includes('+');
-    const value = parseInt(text.replace(/\D/g, ''));
-    
-    if (isNaN(value)) return;
-    
-    let current = 0;
-    const duration = 2000;
-    const step = value / (duration / 16);
-    
-    const timer = setInterval(() => {
-        current += step;
-        if (current >= value) {
-            current = value;
-            clearInterval(timer);
-        }
-        element.textContent = Math.floor(current) + (hasPlus ? '+' : '');
-    }, 16);
-}
-
-// Initialize stats counter
-document.addEventListener('DOMContentLoaded', initStatsCounter);
-
-/**
- * Skill tags hover effect
- */
-document.querySelectorAll('.skill-tag, .timeline-tech span, .cert-skills span').forEach(tag => {
-    tag.addEventListener('mouseenter', function() {
-        this.style.transform = 'scale(1.05)';
-    });
-    
-    tag.addEventListener('mouseleave', function() {
-        this.style.transform = 'scale(1)';
-    });
-});
-
-/**
- * Card tilt effect
- */
-document.querySelectorAll('.highlight-card, .cert-card').forEach(card => {
-    card.addEventListener('mousemove', function(e) {
-        const rect = this.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        
-        const rotateX = (y - centerY) / 20;
-        const rotateY = (centerX - x) / 20;
-        
-        this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
-    });
-    
-    card.addEventListener('mouseleave', function() {
-        this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
-    });
-});
-
-/**
- * Certificate Modal functionality
- */
+/** Native <dialog>: Escape and focus handling come for free. */
 function initCertificateModal() {
     const modal = document.getElementById('certModal');
-    const modalImage = document.getElementById('certModalImage');
-    const modalOverlay = modal?.querySelector('.cert-modal-overlay');
-    const modalClose = modal?.querySelector('.cert-modal-close');
-    const certButtons = document.querySelectorAll('.cert-preview-btn');
+    const img = document.getElementById('certModalImage');
+    document.querySelectorAll('.cert-view').forEach(btn => btn.addEventListener('click', () => {
+        const card = btn.closest('.cert-card');
+        img.src = card.dataset.cert;
+        img.alt = card.querySelector('h3').textContent;
+        modal.showModal();
+    }));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+}
 
-    if (!modal || !modalImage) return;
-
-    // Open modal when clicking preview button
-    certButtons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const card = btn.closest('.cert-card');
-            const certPath = card?.dataset.cert;
-            
-            if (certPath) {
-                modalImage.src = certPath;
-                modal.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            }
+function initTilt() {
+    if (matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.tilt').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = `perspective(900px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg) translateY(-4px)`;
         });
-    });
-
-    // Close modal functions
-    function closeModal() {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-        setTimeout(() => {
-            modalImage.src = '';
-        }, 300);
-    }
-
-    modalOverlay?.addEventListener('click', closeModal);
-    modalClose?.addEventListener('click', closeModal);
-
-    // Close on Escape key
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            closeModal();
-        }
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
     });
 }
 
-/**
- * Preloader (optional - remove if not needed)
- */
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-});
+/** Morph the particle field and highlight the nav link for the section crossing mid-screen. */
+function initSectionMorph() {
+    const links = document.querySelectorAll('.nav-link');
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        Particles.morph(e.target.dataset.shape);
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-50% 0px -50% 0px' });
+    document.querySelectorAll('[data-shape]').forEach(s => io.observe(s));
+}
 
-console.log('Portfolio loaded successfully! 🚀');
+/** GSAP choreography. Without GSAP (CDN down) the page is fully static and readable. */
+function initMotion() {
+    if (!window.gsap || !window.ScrollTrigger) {
+        document.documentElement.classList.add('no-gsap');
+        return;
+    }
+    document.documentElement.classList.add('has-gsap');
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // Hero: content zooms toward the viewer and fades while particles burst outward
+        gsap.to('.hero-content', {
+            scale: 1.25, opacity: 0, y: -60, ease: 'none',
+            scrollTrigger: {
+                trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true,
+                onUpdate: self => Particles.setSpread(self.progress)
+            }
+        });
+
+        gsap.utils.toArray('.reveal').forEach(el => gsap.from(el, {
+            y: 50, opacity: 0, duration: 0.9, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 88%' }
+        }));
+
+        gsap.fromTo('.timeline-progress', { scaleY: 0 }, {
+            scaleY: 1, ease: 'none',
+            scrollTrigger: { trigger: '.timeline', start: 'top 60%', end: 'bottom 60%', scrub: true }
+        });
+    });
+
+    // Work: pinned horizontal rail on desktop. Page scroll is the single source of truth:
+    // vertical wheel, horizontal wheel/trackpad swipes and mouse drags all move the page,
+    // and the pinned rail follows 1:1 (rail end = +dist, rail x = -dist).
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+        const track = document.querySelector('.work-track');
+        const dist = () => track.scrollWidth - innerWidth;
+        gsap.to(track, {
+            x: () => -dist(), ease: 'none',
+            scrollTrigger: {
+                trigger: '#work', pin: true, scrub: 0.5,
+                end: () => '+=' + dist(), invalidateOnRefresh: true
+            }
+        });
+
+        const ac = new AbortController(), signal = ac.signal;
+        track.addEventListener('wheel', e => {
+            if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // vertical wheel scrolls natively
+            e.preventDefault();
+            scrollBy(0, e.deltaX);
+        }, { passive: false, signal });
+
+        let lastX = null, moved = 0;
+        track.addEventListener('pointerdown', e => {
+            if (e.pointerType !== 'mouse' || e.button !== 0) return; // touch/pen scroll natively
+            lastX = e.clientX; moved = 0;
+        }, { signal });
+        addEventListener('pointermove', e => {
+            if (lastX === null) return;
+            const dx = e.clientX - lastX;
+            lastX = e.clientX;
+            moved += Math.abs(dx);
+            if (moved > 4) track.classList.add('dragging');
+            scrollBy(0, -dx);
+        }, { signal });
+        addEventListener('pointerup', () => {
+            lastX = null;
+            track.classList.remove('dragging');
+            setTimeout(() => { moved = 0; }); // after the click event this pointerup produces
+        }, { signal });
+        // A drag that ends on a link must not open it
+        track.addEventListener('click', e => { if (moved > 4) e.preventDefault(); }, { capture: true, signal });
+        track.addEventListener('dragstart', e => e.preventDefault(), { signal });
+        return () => ac.abort();
+    });
+
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+}
